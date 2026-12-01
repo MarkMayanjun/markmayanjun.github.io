@@ -14,6 +14,11 @@ title: 脑力天天练 — 认知训练安卓应用
   .shot img { width: 100%; border: 1px solid #eee; border-radius: 10px; }
   .cap { color: #888; font-size: 13px; text-align: center; margin: 0 0 22px; }
   .cap b { color: #444; font-weight: 700; }
+  /* 手机上两列太窄，截图改成一列，看得清 */
+  @media (max-width: 600px) {
+    .shot { width: 88%; margin: 0 6% 4px; }
+    .cap { font-size: 12px; }
+  }
 </style>
 
 # 🧠 脑力天天练 — 给家里老人用的健脑练习
@@ -110,7 +115,7 @@ title: 脑力天天练 — 认知训练安卓应用
 ## 📲 下载与安装
 
 <p align="center">
-  <img src="img/qr-download.png" width="210" alt="扫码下载">
+  <img src="img/qr-download.png" width="250" alt="扫码下载">
 </p>
 
 - **直接下载**：[脑力天天练 v1.0.20（APK，33.8 MB）](https://github.com/MarkMayanjun/markmayanjun.github.io/releases/download/v1.0.20/braintrain-v1.0.20.apk)
