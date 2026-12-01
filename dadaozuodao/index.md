@@ -45,7 +45,7 @@ title: 答到做到 — 老年健康科普「学·测·评」小程序
 - **复习**：按课程列出完成日期与正确率，随时点回去重看、重考。
 
 <p align="center">
-  <img src="img/fig-content.png" width="100%" alt="内容规模：18 个主题、64 门课程、320 道题">
+  <img src="img/fig-content.jpg" width="100%" alt="内容规模：18 个主题、64 门课程、320 道题">
 </p>
 
 ---
