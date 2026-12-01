@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>下载 脑力天天练</title>
+<style>
+  :root { color-scheme: light; }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; min-height: 100vh; display: flex; align-items: center; justify-content: center;
+    background: #f6f7f9; color: #1f2328; padding: 24px;
+    font: 16px/1.7 -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  }
+  .card {
+    width: 100%; max-width: 420px; background: #fff; border: 1px solid #e6e8eb;
+    border-radius: 16px; padding: 28px 24px 24px; text-align: center;
+    box-shadow: 0 6px 24px rgba(15, 23, 42, .06);
+  }
+  h1 { font-size: 20px; margin: 0 0 6px; letter-spacing: .2px; }
+  .ver { font-size: 13px; color: #6b7280; margin: 0 0 20px; }
+  .spinner {
+    width: 30px; height: 30px; margin: 0 auto 18px; border-radius: 50%;
+    border: 3px solid #dfe3e8; border-top-color: #07c160; animation: spin .8s linear infinite;
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .btn {
+    display: block; width: 100%; padding: 14px 16px; margin: 0 0 12px; border: 0; border-radius: 10px;
+    background: #07c160; color: #fff; font-size: 17px; font-weight: 600; text-decoration: none;
+    cursor: pointer; -webkit-tap-highlight-color: transparent;
+  }
+  .btn:active { background: #06ad56; }
+  .btn.ghost { background: #fff; color: #07c160; border: 1px solid #07c160; }
+  .tip { font-size: 13px; line-height: 1.65; color: #6b7280; margin: 14px 0 0; text-align: left; }
+  .tip b { color: #1f2328; }
+  .wx { display: none; }
+  .wx.on { display: block; }
+  .hide { display: none !important; }
+</style>
+</head>
+<body>
+<div class="card">
+  <h1>脑力天天练</h1>
+  <p class="ver" id="ver">正在获取最新版本…</p>
+  <div class="spinner" id="spin"></div>
+
+  <a class="btn" id="go" href="https://github.com/MarkMayanjun/markmayanjun.github.io/releases/latest" rel="noopener">开始下载</a>
+
+  <div class="wx" id="wx">
+    <p class="tip">微信里不能直接安装应用包。请点右上角 <b>···</b> → <b>在浏览器中打开</b>，再点上方按钮下载。</p>
+    <a class="btn ghost" id="copy" href="javascript:void 0">复制下载地址</a>
+  </div>
+
+  <p class="tip" id="note">仅支持安卓手机（Android 7.0 及以上）。下载完成后点安装包，提示「未知来源」时选择允许即可。</p>
+</div>
+
+<script>
+(function () {
+  var API = 'https://api.github.com/repos/MarkMayanjun/markmayanjun.github.io/releases/latest';
+  var PAGE = 'https://github.com/MarkMayanjun/markmayanjun.github.io/releases/latest';
+  var LINK = 'https://markmayanjun.github.io/braintrain/dl/';
+  var go = document.getElementById('go');
+  var ver = document.getElementById('ver');
+  var spin = document.getElementById('spin');
+  var isWx = /MicroMessenger/i.test(navigator.userAgent);
+  var started = false;
+
+  function done(url, tag, size) {
+    if (!url) { fail(); return; }
+    started = true;
+    go.href = url;
+    go.textContent = '开始下载（' + (size ? size + ' MB' : '安装包') + '）';
+    ver.textContent = tag ? '最新版本 ' + tag : '已就绪';
+    spin.classList.add('hide');
+    // 非微信环境下直接开始下载，省一次点击；失败也不影响手动按钮
+    if (!isWx) { setTimeout(function () { location.href = url; }, 250); }
+  }
+
+  function fail() {
+    spin.classList.add('hide');
+    ver.textContent = '自动获取失败，请手动下载';
+    go.href = PAGE;
+    go.textContent = '打开下载页面';
+    document.getElementById('note').insertAdjacentHTML('beforebegin',
+      '<p class="tip">如果页面打不开，多半是网络原因，换 Wi-Fi 或流量再试。</p>');
+  }
+
+  if (isWx) {
+    document.getElementById('wx').classList.add('on');
+    document.getElementById('copy').addEventListener('click', function () {
+      var t = document.createElement('textarea');
+      t.value = LINK; document.body.appendChild(t); t.select();
+      try { document.execCommand('copy'); this.textContent = '已复制，粘贴到浏览器打开'; } catch (e) {}
+      document.body.removeChild(t);
+    });
+  }
+
+  var ctl = window.AbortController ? new AbortController() : null;
+  var timer = setTimeout(function () { if (!started && ctl) ctl.abort(); }, 8000);
+
+  fetch(API, { cache: 'no-store', signal: ctl ? ctl.signal : undefined })
+    .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+    .then(function (d) {
+      clearTimeout(timer);
+      var apk = (d.assets || []).filter(function (a) { return /\.apk$/i.test(a.name); })[0];
+      if (!apk) { fail(); return; }
+      done(apk.browser_download_url, d.tag_name, (apk.size / 1048576).toFixed(1));
+    })
+    .catch(function () { clearTimeout(timer); if (!started) fail(); });
+})();
+</script>
+</body>
+</html>
