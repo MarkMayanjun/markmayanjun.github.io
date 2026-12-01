@@ -67,9 +67,9 @@ title: 答到做到 — 老年健康科普「学·测·评」小程序
 <p align="center"><b>左</b>：首页只有三个按钮——开始学习、今日成绩、复习　　<b>右</b>：点「开始学习」后跳转视频号，微信会先问一次</p>
 
 <p align="center">
-  <img src="img/quiz.jpg" width="180" alt="答题页">
+  <img src="img/quiz.jpg" width="260" alt="答题页">
   &nbsp;&nbsp;&nbsp;&nbsp;
-  <img src="img/review.jpg" width="180" alt="复习页">
+  <img src="img/review.jpg" width="260" alt="复习页">
 </p>
 <p align="center"><b>左</b>：一屏一题，四个大选项　　<b>右</b>：复习按课程列出完成日期与正确率</p>
 
