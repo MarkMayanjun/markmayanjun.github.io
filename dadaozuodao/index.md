@@ -19,6 +19,13 @@ title: 答到做到 — 老年健康科普「学·测·评」小程序
     .shot { width: 88%; margin: 0 6% 4px; }
     .cap { font-size: 12px; }
   }
+  /* 主题表：列宽按内容收缩，数字紧跟主题名，不要撑满整栏 */
+  section table { width: auto; margin: 8px 0 14px; }
+  section table th, section table td { padding: 5px 14px; }
+  section table th:first-child, section table td:first-child { padding-left: 0; }
+  @media (max-width: 600px) {
+    section table th, section table td { padding: 5px 6px; font-size: 13px; }
+  }
 </style>
 
 # 📱 答到做到 — 看完一段视频，答对五道题
